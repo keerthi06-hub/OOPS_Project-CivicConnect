@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body, html{margin:0;padding:0;font-family:'Poppins',sans-serif;background:#e0f0ff;}
+header.header{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:linear-gradient(135deg,#0b6ef6,#3fb7ff);color:#fff;}
+.logout{background:#fff;color:#0b6ef6;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;transition:0.3s;}
+.logout:hover{background:#e0e7ff;}
+.main-area{display:flex;flex-wrap:wrap;gap:20px;padding:20px;justify-content:center;}
+.glass{background:rgba(255,255,255,0.2);backdrop-filter:blur(15px);border-radius:15px;padding:20px;box-shadow:0 8px 20px rgba(0,0,0,0.1);flex:1 1 400px;}
+input,textarea,select,button{width:100%;margin:10px 0;padding:10px;border-radius:8px;border:1px solid #ccc;font-size:1em;}
+button.btn{background:#0b6ef6;color:white;border:none;cursor:pointer;transition:0.3s;}
+button.btn:hover{background:#094db4;}
+#map{height:300px;width:100%;border-radius:12px;margin-top:10px;}
+.complaint-card{background:rgba(255,255,255,0.4);padding:12px;border-radius:10px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+.badge{padding:4px 8px;border-radius:6px;font-weight:bold;font-size:0.8em;float:right;}
+.badge.open{background:#ff5e57;color:white;}
+.badge.inprog{background:#ffc107;color:#222;}
+.badge.resolved{background:#4caf50;color:white;}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.card-actions button,.card-actions a{padding:5px 10px;font-size:0.85em;}

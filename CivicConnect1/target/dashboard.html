@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<header class="header">
+  <h2>CivicConnect Dashboard</h2>
+  <button id="logoutBtn" class="logout">Logout</button>
+</header>
+<main class="main-area">
+<section class="glass form-section">
+  <h3>Register Complaint</h3>
+  <form id="complaintForm">
+    <input id="cname" placeholder="Your Name" required>
+    <input id="cemail" placeholder="Your Email" type="email" required>
+    <select id="cdept">
+      <option value="Roads">Roads</option>
+      <option value="Electricity">Electricity</option>
+      <option value="Water">Water</option>
+      <option value="Sanitation">Sanitation</option>
+      <option value="Other">Other</option>
+    </select>
+    <textarea id="cdesc" placeholder="Describe your issue..." required></textarea>
+    <button type="button" id="locBtn">📍 Use My Location</button>
+    <div id="map"></div>
+    <input type="hidden" id="lat">
+    <input type="hidden" id="lng">
+    <button type="submit" class="btn">Submit Complaint</button>
+  </form>
+</section>
+<section class="glass list-section">
+  <h3>All Complaints</h3>
+  <input type="text" id="searchInput" placeholder="Search complaints..." style="width:100%;padding:8px;margin-bottom:10px;">
+  <select id="filterStatus" style="width:100%;padding:8px;margin-bottom:10px;">
+    <option value="">All Status</option>
+    <option value="OPEN">OPEN</option>
+    <option value="IN_PROGRESS">IN_PROGRESS</option>
+    <option value="RESOLVED">RESOLVED</option>
+  </select>
+  <div id="complaintList">No complaints yet.</div>
+</section>
+</main>
+<footer>© 2025 CivicConnect</footer>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{ 
+  initThemeToggle(); 
+  initLeafletMap(); 
+  renderPublicComplaints();
+  document.getElementById('complaintForm').addEventListener('submit',submitComplaint);
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>{ 
+  localStorage.removeItem('civic_user'); 
+  window.location.href='index.html'; 
+});
+</script>
+</body>
+</html>

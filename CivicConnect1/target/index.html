@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicConnect - E-Governance Complaints</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Poppins', sans-serif; }
+body, html { height: 100%; width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); display:flex; justify-content:center; align-items:center; }
+.splash { text-align:center; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border-radius:25px; padding: 3rem 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-width: 500px; width:90%; }
+.logo-wrap svg { width:120px; height:120px; margin-bottom:1rem; }
+.logo-wrap h1 { font-size:2.5rem; color:white; margin-bottom:0.5rem; }
+.logo-wrap .tag { font-size:1rem; color:#f0f0f0; margin-bottom:2rem; }
+.nav-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:2rem; }
+.nav-buttons button { padding:0.8rem 2rem; border-radius:12px; border:none; font-weight:600; font-size:1rem; cursor:pointer; transition:0.3s; }
+.nav-buttons .primary { background: linear-gradient(90deg,#ff9966,#ff5e62); color:white; }
+.nav-buttons .primary:hover { transform: scale(1.05); }
+.nav-buttons .secondary { background: linear-gradient(90deg,#42e695,#3bb2b8); color:white; }
+.nav-buttons .secondary:hover { transform: scale(1.05); }
+
+/* Theme toggle */
+.theme-toggle { display:flex; align-items:center; justify-content:center; gap:0.5rem; margin-top:1rem; }
+.theme-toggle .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+.theme-toggle .switch input { opacity:0; width:0; height:0; }
+.theme-toggle .slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#ccc; transition:.4s; border-radius:24px; }
+.theme-toggle .slider:before { position:absolute; content:""; height:20px; width:20px; left:2px; bottom:2px; background-color:white; transition:.4s; border-radius:50%; }
+.theme-toggle input:checked + .slider { background:#0b6ef6; }
+.theme-toggle input:checked + .slider:before { transform: translateX(26px); }
+.theme-toggle small { color:white; font-size:0.9rem; }
+
+/* Footer */
+footer { text-align:center; color:white; font-size:0.9rem; margin-top:1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="splash">
+  <div class="logo-wrap">
+    <!-- Medium Size Logo -->
+    <svg viewBox="0 0 24 24" fill="none">
+      <rect rx="4" width="24" height="24" fill="#0ea5a4"/>
+      <path d="M6 12h12M6 8h12M6 16h8" stroke="#042f2e" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="18" cy="6" r="2" fill="#fff"/>
+    </svg>
+    <h1>CivicConnect</h1>
+    <p class="tag">E-Governance Complaint Management — Helping Citizens</p>
+  </div>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle">
+    <label class="switch">
+      <input id="themeToggle" type="checkbox">
+      <span class="slider"></span>
+    </label>
+    <small id="themeLabel">Light Mode</small>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button class="primary" onclick="location.href='login.html'">Login / Citizen</button>
+    <button class="secondary" onclick="location.href='admin.html'">Admin Panel</button>
+    <button class="primary" onclick="location.href='dashboard.html'">Dashboard</button>
+    <button class="secondary" onclick="location.href='fixed.html'">Resolved Complaints</button>
+  </div>
+
+  <footer>© 2025 CivicConnect — All Rights Reserved</footer>
+</div>
+
+<script>
+// Theme Toggle
+function initThemeToggle(){
+  const html=document.documentElement;
+  const toggle=document.getElementById('themeToggle');
+  const label=document.getElementById('themeLabel');
+  const saved=localStorage.getItem('civic_theme')||'light';
+  if(saved==='dark') html.classList.add('dark');
+  toggle.checked = saved==='dark';
+  label.textContent = saved==='dark'?'Dark Mode':'Light Mode';
+  toggle.addEventListener('change',()=>{
+    const theme=toggle.checked?'dark':'light';
+    if(theme==='dark') html.classList.add('dark'); else html.classList.remove('dark');
+    localStorage.setItem('civic_theme', theme);
+    label.textContent = theme==='dark'?'Dark Mode':'Light Mode';
+  });
+}
+document.addEventListener('DOMContentLoaded', initThemeToggle);
+</script>
+
+</body>
+</html>

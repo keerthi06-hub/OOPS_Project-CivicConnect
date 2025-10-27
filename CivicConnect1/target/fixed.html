@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolved Complaints - CivicConnect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <h2>Resolved Complaints</h2>
+  <button id="logoutBtn" class="logout">Logout</button>
+</header>
+<main class="main-area">
+<section class="glass list-section">
+  <div id="fixedComplaintList">No fixed complaints yet.</div>
+</section>
+</main>
+<footer>© 2025 CivicConnect</footer>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  initThemeToggle();
+  renderFixedComplaints();
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  localStorage.removeItem('civic_user');
+  window.location.href='index.html';
+});
+</script>
+</body>
+</html>
